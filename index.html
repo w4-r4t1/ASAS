@@ -14,6 +14,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
+  <!-- KaTeX CSS & JS untuk Persamaan Kuadrat & Rumus Matematika -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -71,7 +76,7 @@
 
     /* Glassmorphism utility */
     .glass-card {
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid #E2E8F0;
@@ -83,6 +88,13 @@
       -moz-user-select: none;
       -ms-user-select: none;
       user-select: none;
+    }
+
+    /* KaTeX display adjustments */
+    .katex-display {
+      margin: 0.5rem 0 !important;
+      overflow-x: auto;
+      overflow-y: hidden;
     }
 
     @keyframes pulse-border {
@@ -161,7 +173,7 @@
     // Registrasi Service Worker PWA Dinamis via Blob
     if ('serviceWorker' in navigator) {
       const swCode = `
-        const CACHE_NAME = 'edushield-cbt-v1';
+        const CACHE_NAME = 'edushield-cbt-v2';
         self.addEventListener('install', (e) => self.skipWaiting());
         self.addEventListener('activate', (e) => e.waitUntil(clients.claim()));
         self.addEventListener('fetch', (e) => {
@@ -182,22 +194,26 @@
       asesmen: [
         {
           id: "asm-001",
-          judul: "Asesmen Sumatif Akhir Semester — Informatika",
-          mapel: "Informatika & Literasi Digital",
+          judul: "Asesmen Matematika — Persamaan & Fungsi Kuadrat",
+          mapel: "Matematika Wajib",
           kelas: "XI IPA 1",
           durasi_menit: 45,
           maks_pelanggaran: 3,
           status: "aktif",
+          waktu_mulai: new Date(Date.now() - 3600000).toISOString(),
+          waktu_selesai: new Date(Date.now() + 7200000).toISOString(),
           created_at: new Date().toISOString()
         },
         {
           id: "asm-002",
-          judul: "Tryout Penalaran Kuantitatif & Logika",
-          mapel: "Matematika",
+          judul: "Ujian Akhir Informatika & Keamanan Siber",
+          mapel: "Informatika",
           kelas: "XI IPA 1",
           durasi_menit: 60,
           maks_pelanggaran: 2,
           status: "aktif",
+          waktu_mulai: new Date(Date.now() + 86400000).toISOString(),
+          waktu_selesai: new Date(Date.now() + 93600000).toISOString(),
           created_at: new Date(Date.now() - 86400000).toISOString()
         }
       ],
@@ -207,88 +223,32 @@
           asesmen_id: "asm-001",
           nomor_urut: 1,
           tipe_soal: "pg",
-          pertanyaan: "Protokol standar yang digunakan untuk mengamankan komunikasi data pada web melalui enkripsi TLS/SSL adalah...",
+          pertanyaan: "Tentukan himpunan penyelesaian dari persamaan kuadrat $$x^2 - 5x + 6 = 0$$ menggunakan pemfaktoran atau rumus kuadratik $x_{1,2} = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$ adalah...",
           gambar_url: "",
           opsi_data: [
-            { kode: "A", teks: "HTTP (Hypertext Transfer Protocol)", gambar: "" },
-            { kode: "B", teks: "HTTPS (Hypertext Transfer Protocol Secure)", gambar: "" },
-            { kode: "C", teks: "FTP (File Transfer Protocol)", gambar: "" },
-            { kode: "D", teks: "SMTP (Simple Mail Transfer Protocol)", gambar: "" }
+            { kode: "A", teks: "$x_1 = 2$ dan $x_2 = 3$", gambar: "" },
+            { kode: "B", teks: "$x_1 = -2$ dan $x_2 = -3$", gambar: "" },
+            { kode: "C", teks: "$x_1 = 1$ dan $x_2 = 6$", gambar: "" },
+            { kode: "D", teks: "$x_1 = -1$ dan $x_2 = 6$", gambar: "" }
           ],
-          kunci_jawaban: "B",
-          bobot_skor: 20
+          kunci_jawaban: "A",
+          bobot_skor: 50
         },
         {
           id: "soal-002",
           asesmen_id: "asm-001",
           nomor_urut: 2,
           tipe_soal: "pg_kompleks",
-          pertanyaan: "Manakah di bawah ini yang termasuk sistem manajemen basis data relasional (RDBMS)? (Pilih lebih dari satu jawaban benar)",
+          pertanyaan: "Diketahui fungsi kuadrat $f(x) = 2x^2 - 8x + 6$. Manakah pernyataan di bawah ini yang bernilai benar? (Pilih lebih dari satu)",
           gambar_url: "",
           opsi_data: [
-            { kode: "A", teks: "PostgreSQL", gambar: "" },
-            { kode: "B", teks: "MongoDB", gambar: "" },
-            { kode: "C", teks: "MySQL", gambar: "" },
-            { kode: "D", teks: "Redis", gambar: "" }
+            { kode: "A", teks: "Grafik parabola terbuka ke atas karena $a = 2 > 0$", gambar: "" },
+            { kode: "B", teks: "Sumbu simetri berada pada garis $x = 2$", gambar: "" },
+            { kode: "C", teks: "Nilai diskriminan $D = b^2 - 4ac < 0$", gambar: "" },
+            { kode: "D", teks: "Titik potong sumbu-Y berada di $(0, 6)$", gambar: "" }
           ],
-          kunci_jawaban: ["A", "C"],
-          bobot_skor: 20
-        },
-        {
-          id: "soal-003",
-          asesmen_id: "asm-001",
-          nomor_urut: 3,
-          tipe_soal: "benar_salah",
-          pertanyaan: "Tentukan apakah pernyataan mengenai keamanan siber berikut Benar atau Salah:",
-          gambar_url: "",
-          opsi_data: [
-            { id: "p1", pernyataan: "Two-Factor Authentication (2FA) menambah lapisan keamanan selain kata sandi.", kunci: "Benar" },
-            { id: "p2", pernyataan: "Phishing adalah metode serangan yang memanfaatkan kelemahan perangkat keras CPU secara fisik.", kunci: "Salah" }
-          ],
-          kunci_jawaban: { p1: "Benar", p2: "Salah" },
-          bobot_skor: 20
-        },
-        {
-          id: "soal-004",
-          asesmen_id: "asm-001",
-          nomor_urut: 4,
-          tipe_soal: "menjodohkan",
-          pertanyaan: "Jodohkan istilah arsitektur web di sebelah kiri dengan fungsinya di sebelah kanan:",
-          gambar_url: "",
-          opsi_data: {
-            kiri: [
-              { id: "k1", teks: "Frontend" },
-              { id: "k2", teks: "Database" }
-            ],
-            kanan: [
-              { id: "r1", teks: "Antarmuka visual yang berinteraksi langsung dengan pengguna" },
-              { id: "r2", teks: "Tempat penyimpanan data terstruktur secara persisten" }
-            ]
-          },
-          kunci_jawaban: { k1: "r1", k2: "r2" },
-          bobot_skor: 20
-        },
-        {
-          id: "soal-005",
-          asesmen_id: "asm-001",
-          nomor_urut: 5,
-          tipe_soal: "isian_singkat",
-          pertanyaan: "Perintah SQL yang digunakan untuk mengambil data dari tabel adalah...",
-          gambar_url: "",
-          opsi_data: [],
-          kunci_jawaban: "SELECT",
-          bobot_skor: 10
-        },
-        {
-          id: "soal-006",
-          asesmen_id: "asm-001",
-          nomor_urut: 6,
-          tipe_soal: "uraian",
-          pertanyaan: "Jelaskan secara singkat mengapa validasi input di sisi server tetap wajib dilakukan meskipun sudah ada validasi di sisi klien (browser)!",
-          gambar_url: "",
-          opsi_data: [],
-          kunci_jawaban: "Karena validasi sisi klien dapat dilewati oleh pengguna melalui DevTools atau pengiriman request API langsung.",
-          bobot_skor: 10
+          kunci_jawaban: ["A", "B", "D"],
+          bobot_skor: 50
         }
       ],
       peserta_asesmen: [
@@ -315,20 +275,14 @@
           asesmen_id: "asm-001",
           peserta_id: "usr-002",
           jawaban_siswa: {
-            "soal-001": "B",
-            "soal-002": ["A", "C"],
-            "soal-003": { p1: "Benar", p2: "Salah" },
-            "soal-004": { k1: "r1", k2: "r2" },
-            "soal-005": "SELECT",
-            "soal-006": "Agar data tidak dimanipulasi lewat inspect element."
+            "soal-001": "A",
+            "soal-002": ["A", "B", "D"]
           },
-          skor_objektif: 90,
-          skor_uraian: 8,
-          skor_akhir: 98,
-          jumlah_pelanggaran: 1,
-          log_pelanggaran: [
-            { waktu: new Date(Date.now() - 1200000).toLocaleTimeString('id-ID'), jenis: "Keluar dari Mode Layar Penuh (Fullscreen Exit)" }
-          ],
+          skor_objektif: 100,
+          skor_uraian: 0,
+          skor_akhir: 100,
+          jumlah_pelanggaran: 0,
+          log_pelanggaran: [],
           status_pengerjaan: "selesai",
           waktu_mulai: new Date(Date.now() - 1800000).toISOString(),
           waktu_selesai: new Date(Date.now() - 600000).toISOString()
@@ -338,7 +292,7 @@
 
     /**
      * ============================================================================
-     * HELPER UTILITAS (TOAST, KOMPRESI GAMBAR COPY-PASTE, DLL)
+     * HELPER UTILITAS (TOAST, KOMPRESI GAMBAR, KATEX MATH, FORMAT JADWAL)
      * ============================================================================
      */
     const Utils = {
@@ -375,8 +329,86 @@
         }, 3500);
       },
 
+      // Render persamaan matematika LaTeX ($...$ dan $$...$$) dengan KaTeX secara aman
+      renderMath(targetElement) {
+        if (!targetElement || typeof window.renderMathInElement !== "function") return;
+        try {
+          window.renderMathInElement(targetElement, {
+            delimiters: [
+              { left: "$$", right: "$$", display: true },
+              { left: "$", right: "$", display: false },
+              { left: "\\(", right: "\\)", display: false },
+              { left: "\\[", right: "\\]", display: true }
+            ],
+            throwOnError: false,
+            strict: false
+          });
+        } catch (err) {
+          console.warn("KaTeX render warning:", err);
+        }
+      },
+
+      // Konversi ISO String ke format value <input type="datetime-local"> lokal
+      toDatetimeLocalValue(isoString) {
+        if (!isoString) return "";
+        const d = new Date(isoString);
+        if (isNaN(d.getTime())) return "";
+        const pad = (n) => String(n).padStart(2, "0");
+        return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+      },
+
+      // Format tampilan jadwal tanggal & jam Indonesia
+      formatScheduleDate(isoString) {
+        if (!isoString) return "Fleksibel";
+        const d = new Date(isoString);
+        if (isNaN(d.getTime())) return "Fleksibel";
+        return d.toLocaleString("id-ID", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      },
+
+      // Evaluasi status jadwal ujian (belum_mulai | berlangsung | berakhir | draft | selesai)
+      getExamScheduleStatus(asm) {
+        if (asm.status === "draft") {
+          return { code: "draft", label: "Draft", canStart: false, badgeClass: "bg-slate-200 text-slate-700" };
+        }
+        if (asm.status === "selesai") {
+          return { code: "selesai", label: "Ditutup", canStart: false, badgeClass: "bg-slate-200 text-slate-700" };
+        }
+        const now = Date.now();
+        const startMs = asm.waktu_mulai ? new Date(asm.waktu_mulai).getTime() : null;
+        const endMs = asm.waktu_selesai ? new Date(asm.waktu_selesai).getTime() : null;
+
+        if (startMs && !isNaN(startMs) && now < startMs) {
+          return {
+            code: "belum_mulai",
+            label: "Belum Dimulai",
+            canStart: false,
+            badgeClass: "bg-amber-100 text-amber-800 border border-amber-200"
+          };
+        }
+        if (endMs && !isNaN(endMs) && now > endMs) {
+          return {
+            code: "berakhir",
+            label: "Waktu Berakhir",
+            canStart: false,
+            badgeClass: "bg-rose-100 text-rose-700 border border-rose-200"
+          };
+        }
+        return {
+          code: "berlangsung",
+          label: "Sedang Berlangsung (Live)",
+          canStart: true,
+          badgeClass: "bg-emerald-100 text-emerald-700 border border-emerald-200"
+        };
+      },
+
       // Kompresi gambar otomatis (untuk Ctrl+V Clipboard maupun File Input)
-      compressImageFile(file, maxWidth = 850, quality = 0.78) {
+      compressImageFile(file, maxWidth = 850, quality = 0.72) {
         return new Promise((resolve, reject) => {
           if (!file || !file.type.startsWith("image/")) {
             reject(new Error("File bukan merupakan gambar."));
@@ -685,6 +717,9 @@
         selectedAsesmenId: null,
         selectedResultAsesmenId: 'all',
 
+        // Target input aktif untuk Math Quick-Insert Toolbar
+        activeMathTargetId: 'soal-pertanyaan-input',
+
         // State Ruang Ujian Siswa (Strict Anti-Cheat)
         exam: {
           active: false,
@@ -877,7 +912,6 @@
        * ========================================================================
        */
       bindAntiCheatListeners() {
-        // 1. Deteksi Keluar Fullscreen
         document.addEventListener("fullscreenchange", () => {
           if (this.state.exam.active && !this.state.exam.isSubmitting) {
             if (!document.fullscreenElement) {
@@ -886,21 +920,18 @@
           }
         });
 
-        // 2. Deteksi Pindah Tab / Minimize Browser
         document.addEventListener("visibilitychange", () => {
           if (this.state.exam.active && !this.state.exam.isSubmitting && document.hidden) {
             this.recordViolation("Berpindah Tab Browser atau Menyembunyikan Jendela Ujian");
           }
         });
 
-        // 3. Deteksi Kehilangan Fokus Jendela (Split-Screen / Buka Aplikasi Lain)
         window.addEventListener("blur", () => {
           if (this.state.exam.active && !this.state.exam.isSubmitting) {
             this.recordViolation("Jendela Ujian Kehilangan Fokus (Membuka Aplikasi Lain / Split-Screen)");
           }
         });
 
-        // 4. Blokir Klik Kanan, Copy, Cut, Paste, dan Pintasan Keyboard Berbahaya saat Ujian
         document.addEventListener("contextmenu", (e) => {
           if (this.state.exam.active) e.preventDefault();
         });
@@ -927,6 +958,19 @@
         const asm = this.state.asesmen.find(a => a.id === asesmenId);
         if (!asm) return;
 
+        // Validasi Jadwal Tanggal & Jam Ulangan
+        const sched = Utils.getExamScheduleStatus(asm);
+        if (!sched.canStart) {
+          if (sched.code === "belum_mulai") {
+            Utils.toast(`Ujian belum dimulai. Jadwal mulai: ${Utils.formatScheduleDate(asm.waktu_mulai)}`, "warning");
+          } else if (sched.code === "berakhir") {
+            Utils.toast(`Batas waktu ujian telah berakhir pada ${Utils.formatScheduleDate(asm.waktu_selesai)}`, "error");
+          } else {
+            Utils.toast("Asesmen ini sedang tidak dibuka untuk peserta.", "warning");
+          }
+          return;
+        }
+
         const sudahSelesai = this.state.hasil_asesmen.find(
           h => h.asesmen_id === asesmenId && h.peserta_id === this.state.user.id && h.status_pengerjaan === 'selesai'
         );
@@ -944,6 +988,20 @@
           return;
         }
 
+        // Hitung sisa waktu efektif: minimum antara durasi_menit vs sisa waktu menuju waktu_selesai
+        let effectiveSeconds = (asm.durasi_menit || 45) * 60;
+        if (asm.waktu_selesai) {
+          const endMs = new Date(asm.waktu_selesai).getTime();
+          if (!isNaN(endMs)) {
+            const diffSec = Math.floor((endMs - Date.now()) / 1000);
+            if (diffSec <= 0) {
+              Utils.toast("Waktu ujian telah berakhir.", "error");
+              return;
+            }
+            effectiveSeconds = Math.min(effectiveSeconds, diffSec);
+          }
+        }
+
         // Paksa masuk ke Layar Penuh (Fullscreen)
         try {
           if (document.documentElement.requestFullscreen) {
@@ -953,7 +1011,6 @@
           console.warn("Fullscreen request notice:", err);
         }
 
-        // Reset state ujian
         if (this.state.exam.timerInterval) clearInterval(this.state.exam.timerInterval);
 
         this.state.exam = {
@@ -963,7 +1020,7 @@
           currentIndex: 0,
           answers: {},
           ragu: {},
-          timeLeftSeconds: (asm.durasi_menit || 45) * 60,
+          timeLeftSeconds: effectiveSeconds,
           timerInterval: null,
           violationCount: 0,
           violationLogs: [],
@@ -990,7 +1047,6 @@
 
       recordViolation(reason) {
         if (!this.state.exam.active || this.state.exam.isSubmitting) return;
-        // Hindari duplikasi pencatatan dalam jeda 1.5 detik untuk insiden bersamaan (misal blur + visibilitychange)
         const now = Date.now();
         if (this._lastViolationTs && now - this._lastViolationTs < 1500) return;
         this._lastViolationTs = now;
@@ -1002,7 +1058,6 @@
           jenis: reason
         });
 
-        // Update indikator di header ujian
         const badgeEl = document.getElementById("exam-violation-badge");
         if (badgeEl) {
           badgeEl.textContent = `Pelanggaran: ${this.state.exam.violationCount}/${maxV}`;
@@ -1016,7 +1071,6 @@
           return;
         }
 
-        // Tampilkan layar kunci peringatan merah
         const overlay = document.getElementById("anticheat-lock-overlay");
         const reasonText = document.getElementById("anticheat-reason-text");
         const countDisplay = document.getElementById("anticheat-count-display");
@@ -1053,7 +1107,6 @@
         return hrs > 0 ? `${pad(hrs)}:${pad(mins)}:${pad(secs)}` : `${pad(mins)}:${pad(secs)}`;
       },
 
-      // Pencatatan Jawaban Siswa untuk 6 Tipe Soal
       setAnswer(soalId, value) {
         this.state.exam.answers[soalId] = value;
         this.updateExamNavBadges();
@@ -1177,7 +1230,6 @@
         `);
       },
 
-      // Perhitungan Skor Otomatis untuk Tipe Objektif (PG, PGK, B/S, Menjodohkan, Isian Singkat)
       calculateObjectiveScore(soalList, answers) {
         let totalSkor = 0;
         soalList.forEach(soal => {
@@ -1195,7 +1247,6 @@
             if (kunci.length > 0 && kunci.length === jwb.length && kunci.every((v, i) => v === jwb[i])) {
               totalSkor += bobot;
             } else if (kunci.length > 0 && jwb.length > 0) {
-              // Skor parsial proporsional jika sebagian benar tanpa salah pilih
               const benarCount = jwb.filter(x => kunci.includes(x)).length;
               const salahCount = jwb.filter(x => !kunci.includes(x)).length;
               if (salahCount === 0 && benarCount > 0) {
@@ -1260,7 +1311,6 @@
           Utils.toast("Gagal menyimpan hasil ke server: " + err.message, "error");
         }
 
-        // Keluar dari layar penuh secara resmi setelah jawaban tersimpan
         this.state.exam.active = false;
         const overlay = document.getElementById("anticheat-lock-overlay");
         if (overlay) overlay.classList.add("hidden");
@@ -1284,7 +1334,7 @@
 
       /**
        * ========================================================================
-       * MODAL MANAGEMENT & FORM CRUD (PAKET ASESMEN, BANK SOAL + PASTE GAMBAR, PESERTA)
+       * MODAL MANAGEMENT & FORM CRUD (JADWAL TANGGAL/JAM, BANK SOAL + KATEX + PASTE GAMBAR)
        * ========================================================================
        */
       openModal(htmlContent) {
@@ -1294,6 +1344,7 @@
         container.classList.remove("hidden");
         container.classList.add("flex");
         if (window.lucide) lucide.createIcons({ root: container });
+        Utils.renderMath(container);
       },
 
       closeModal() {
@@ -1304,30 +1355,60 @@
         container.innerHTML = "";
       },
 
-      // --- MODAL PAKET ASESMEN ---
+      // --- MODAL PAKET ASESMEN (DENGAN JADWAL TANGGAL & JAM MULAI / SELESAI) ---
       openAsesmenModal(editId = null) {
         const existing = editId ? this.state.asesmen.find(a => a.id === editId) : null;
+        const defaultStart = existing?.waktu_mulai
+          ? Utils.toDatetimeLocalValue(existing.waktu_mulai)
+          : Utils.toDatetimeLocalValue(new Date().toISOString());
+        const defaultEnd = existing?.waktu_selesai
+          ? Utils.toDatetimeLocalValue(existing.waktu_selesai)
+          : Utils.toDatetimeLocalValue(new Date(Date.now() + 7200000).toISOString());
+
         this.openModal(`
-          <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200">
+          <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 my-8">
             <div class="flex items-center justify-between mb-5">
-              <h3 class="text-lg font-extrabold text-slate-900">${existing ? 'Edit Paket Asesmen' : 'Buat Paket Asesmen Baru'}</h3>
+              <div>
+                <h3 class="text-lg font-extrabold text-slate-900">${existing ? 'Edit Paket Asesmen' : 'Buat Paket Asesmen Baru'}</h3>
+                <p class="text-xs text-slate-500">Atur identitas ujian, durasi, serta jadwal tanggal & jam pelaksanaan</p>
+              </div>
               <button onclick="App.closeModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
             <form onsubmit="App.submitAsesmenForm(event, '${editId || ''}')" class="space-y-4">
               <div>
                 <label class="block text-xs font-bold text-slate-700 mb-1">Judul Paket Asesmen</label>
-                <input id="asm-judul" type="text" required value="${Utils.escapeHtml(existing?.judul || '')}" placeholder="Contoh: Penilaian Tengah Semester Genap" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-blue-600" />
+                <input id="asm-judul" type="text" required value="${Utils.escapeHtml(existing?.judul || '')}" placeholder="Contoh: Penilaian Harian Persamaan Kuadrat" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-blue-600" />
               </div>
               <div class="grid grid-cols-2 gap-3">
                 <div>
                   <label class="block text-xs font-bold text-slate-700 mb-1">Mata Pelajaran</label>
-                  <input id="asm-mapel" type="text" required value="${Utils.escapeHtml(existing?.mapel || '')}" placeholder="Informatika" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-blue-600" />
+                  <input id="asm-mapel" type="text" required value="${Utils.escapeHtml(existing?.mapel || '')}" placeholder="Matematika" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-blue-600" />
                 </div>
                 <div>
                   <label class="block text-xs font-bold text-slate-700 mb-1">Kelas / Rombel</label>
                   <input id="asm-kelas" type="text" required value="${Utils.escapeHtml(existing?.kelas || '')}" placeholder="XI IPA 1" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-blue-600" />
                 </div>
               </div>
+
+              <!-- Pengaturan Jadwal Tanggal & Waktu Ulangan -->
+              <div class="p-3.5 rounded-2xl bg-blue-50/60 border border-blue-200 space-y-3">
+                <div class="flex items-center gap-1.5 text-xs font-extrabold text-blue-900">
+                  <i data-lucide="calendar-clock" class="w-4 h-4 text-[#0B57D0]"></i>
+                  <span>Jadwal Tanggal & Jam Ulangan</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Waktu Mulai Ujian</label>
+                    <input id="asm-mulai" type="datetime-local" value="${defaultStart}" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold focus:outline-none focus:border-blue-600" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Batas Akhir Ujian</label>
+                    <input id="asm-selesai" type="datetime-local" value="${defaultEnd}" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold focus:outline-none focus:border-blue-600" />
+                  </div>
+                </div>
+                <p class="text-[11px] text-slate-500">Siswa hanya dapat menekan tombol Mulai Ujian di dalam rentang jadwal di atas.</p>
+              </div>
+
               <div class="grid grid-cols-3 gap-3">
                 <div>
                   <label class="block text-xs font-bold text-slate-700 mb-1">Durasi (Menit)</label>
@@ -1357,10 +1438,23 @@
 
       async submitAsesmenForm(e, editId) {
         e.preventDefault();
+        const rawMulai = document.getElementById("asm-mulai").value;
+        const rawSelesai = document.getElementById("asm-selesai").value;
+
+        const waktuMulaiIso = rawMulai ? new Date(rawMulai).toISOString() : null;
+        const waktuSelesaiIso = rawSelesai ? new Date(rawSelesai).toISOString() : null;
+
+        if (waktuMulaiIso && waktuSelesaiIso && new Date(waktuSelesaiIso) <= new Date(waktuMulaiIso)) {
+          Utils.toast("Batas Akhir Ujian harus lebih besar dari Waktu Mulai Ujian.", "warning");
+          return;
+        }
+
         const payload = {
           judul: document.getElementById("asm-judul").value.trim(),
           mapel: document.getElementById("asm-mapel").value.trim(),
           kelas: document.getElementById("asm-kelas").value.trim(),
+          waktu_mulai: waktuMulaiIso,
+          waktu_selesai: waktuSelesaiIso,
           durasi_menit: Number(document.getElementById("asm-durasi").value) || 45,
           maks_pelanggaran: Number(document.getElementById("asm-pelanggaran").value) || 3,
           status: document.getElementById("asm-status").value
@@ -1369,7 +1463,7 @@
           await DB.saveAsesmen(payload, editId || null);
           this.closeModal();
           await this.refreshData();
-          Utils.toast(editId ? "Paket asesmen diperbarui." : "Paket asesmen berhasil dibuat.", "success");
+          Utils.toast(editId ? "Paket asesmen & jadwal diperbarui." : "Paket asesmen berhasil dibuat.", "success");
         } catch (err) {
           Utils.toast("Gagal menyimpan paket: " + err.message, "error");
         }
@@ -1388,8 +1482,48 @@
         }
       },
 
-      // --- MODAL INPUT & EDIT SOAL (6 TIPE + DIRECT COPY-PASTE IMAGE CTRL+V) ---
+      // --- MODAL INPUT & EDIT SOAL (6 TIPE + KATEX MATH TOOLBAR + PASTE GAMBAR) ---
       _soalFormState: null,
+
+      // Menyisipkan template LaTeX / simbol matematika ke input/textarea yang sedang fokus
+      insertMathSnippet(snippet) {
+        const targetId = this.state.activeMathTargetId || "soal-pertanyaan-input";
+        const el = document.getElementById(targetId);
+        if (!el) {
+          Utils.toast("Klik kotak teks pertanyaan atau opsi jawaban terlebih dahulu.", "info");
+          return;
+        }
+        const start = el.selectionStart ?? el.value.length;
+        const end = el.selectionEnd ?? el.value.length;
+        const before = el.value.substring(0, start);
+        const after = el.value.substring(end);
+        el.value = before + snippet + after;
+        el.focus();
+        const cursorPos = start + snippet.length;
+        el.setSelectionRange(cursorPos, cursorPos);
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+      },
+
+      updateMathLivePreview() {
+        const st = this._soalFormState;
+        if (!st) return;
+        const qPrev = document.getElementById("math-live-preview-question");
+        if (qPrev) {
+          qPrev.innerHTML = st.pertanyaan
+            ? Utils.escapeHtml(st.pertanyaan).replace(/\n/g, "<br/>")
+            : '<span class="text-slate-400 italic">Pratinjau persamaan matematika akan tampil secara langsung di sini...</span>';
+          Utils.renderMath(qPrev);
+        }
+        if (st.tipe_soal === 'pg' || st.tipe_soal === 'pg_kompleks') {
+          st.opsi_pg.forEach((op, idx) => {
+            const opPrev = document.getElementById(`math-live-preview-opt-${idx}`);
+            if (opPrev) {
+              opPrev.innerHTML = op.teks ? Utils.escapeHtml(op.teks) : "";
+              Utils.renderMath(opPrev);
+            }
+          });
+        }
+      },
 
       openSoalModal(editId = null) {
         if (!this.state.selectedAsesmenId) {
@@ -1399,7 +1533,7 @@
         const existing = editId ? this.state.bank_soal.find(s => s.id === editId) : null;
         const soalCount = this.state.bank_soal.filter(s => s.asesmen_id === this.state.selectedAsesmenId).length;
 
-        // Inisialisasi state form soal sementara untuk mendukung interaksi dinamis & gambar paste
+        this.state.activeMathTargetId = "soal-pertanyaan-input";
         this._soalFormState = {
           editId: editId || null,
           nomor_urut: existing?.nomor_urut || soalCount + 1,
@@ -1407,7 +1541,6 @@
           pertanyaan: existing?.pertanyaan || '',
           gambar_url: existing?.gambar_url || '',
           bobot_skor: existing?.bobot_skor || 10,
-          // Struktur PG / PG Kompleks (A-E)
           opsi_pg: existing && (existing.tipe_soal === 'pg' || existing.tipe_soal === 'pg_kompleks')
             ? JSON.parse(JSON.stringify(existing.opsi_data))
             : [
@@ -1418,14 +1551,12 @@
               ],
           kunci_pg: existing?.tipe_soal === 'pg' ? (existing.kunci_jawaban || 'A') : 'A',
           kunci_pgk: existing?.tipe_soal === 'pg_kompleks' && Array.isArray(existing.kunci_jawaban) ? [...existing.kunci_jawaban] : ['A'],
-          // Struktur Benar/Salah
           opsi_bs: existing?.tipe_soal === 'benar_salah'
             ? JSON.parse(JSON.stringify(existing.opsi_data))
             : [
                 { id: 'p1', pernyataan: '', kunci: 'Benar' },
                 { id: 'p2', pernyataan: '', kunci: 'Salah' }
               ],
-          // Struktur Menjodohkan
           opsi_jodoh: existing?.tipe_soal === 'menjodohkan'
             ? JSON.parse(JSON.stringify(existing.opsi_data))
             : {
@@ -1435,7 +1566,6 @@
           kunci_jodoh: existing?.tipe_soal === 'menjodohkan' && existing.kunci_jawaban
             ? { ...existing.kunci_jawaban }
             : { k1: 'r1', k2: 'r2' },
-          // Struktur Isian Singkat / Uraian
           kunci_teks: (existing?.tipe_soal === 'isian_singkat' || existing?.tipe_soal === 'uraian')
             ? (existing.kunci_jawaban || '')
             : ''
@@ -1448,6 +1578,20 @@
         const st = this._soalFormState;
         if (!st) return;
 
+        const mathSnippets = [
+          { label: "ax² + bx + c = 0", code: "$$ax^2 + bx + c = 0$$" },
+          { label: "Rumus ABC", code: "$$x_{1,2} = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$$" },
+          { label: "Pangkat x²", code: "$x^{2}$" },
+          { label: "Akar √x", code: "$\\sqrt{x}$" },
+          { label: "Pecahan a/b", code: "$\\frac{a}{b}$" },
+          { label: "±", code: "\\pm " },
+          { label: "≠", code: "\\neq " },
+          { label: "≤", code: "\\leq " },
+          { label: "≥", code: "\\geq " },
+          { label: "×", code: "\\times " },
+          { label: "÷", code: "\\div " }
+        ];
+
         let dynamicFieldsHtml = '';
 
         if (st.tipe_soal === 'pg' || st.tipe_soal === 'pg_kompleks') {
@@ -1455,12 +1599,13 @@
             <div class="space-y-3">
               <div class="flex items-center justify-between">
                 <label class="text-xs font-bold text-slate-700">
-                  Pilihan Jawaban ${st.tipe_soal === 'pg' ? '(Pilih 1 Kunci Benar)' : '(Centang Semua Kunci Benar)'} — <span class="text-blue-600">Bisa Paste Gambar (Ctrl+V) di tiap opsi!</span>
+                  Pilihan Jawaban ${st.tipe_soal === 'pg' ? '(Pilih 1 Kunci Benar)' : '(Centang Semua Kunci Benar)'} — <span class="text-blue-600">Mendukung Rumus & Paste Gambar (Ctrl+V)</span>
                 </label>
                 ${st.opsi_pg.length < 5 ? `<button type="button" onclick="App.addPGOption()" class="text-xs font-bold text-blue-700 hover:underline">+ Tambah Opsi E</button>` : ''}
               </div>
               ${st.opsi_pg.map((op, idx) => {
                 const isChecked = st.tipe_soal === 'pg' ? st.kunci_pg === op.kode : st.kunci_pgk.includes(op.kode);
+                const optInputId = `soal-opt-input-${idx}`;
                 return `
                   <div class="p-3 rounded-2xl border ${isChecked ? 'border-emerald-400 bg-emerald-50/40' : 'border-slate-200 bg-slate-50/50'} space-y-2">
                     <div class="flex items-center gap-2">
@@ -1468,16 +1613,18 @@
                         <input type="${st.tipe_soal === 'pg' ? 'radio' : 'checkbox'}" name="kunci_pg_group" ${isChecked ? 'checked' : ''} onchange="App.togglePGOptionKey('${op.kode}')" class="accent-emerald-600" />
                         Opsi ${op.kode}
                       </label>
-                      <input type="text" value="${Utils.escapeHtml(op.teks)}"
-                        oninput="App._soalFormState.opsi_pg[${idx}].teks = this.value"
+                      <input id="${optInputId}" type="text" value="${Utils.escapeHtml(op.teks)}"
+                        onfocus="App.state.activeMathTargetId = '${optInputId}'"
+                        oninput="App._soalFormState.opsi_pg[${idx}].teks = this.value; App.updateMathLivePreview();"
                         onpaste="Utils.handlePasteImage(event, (url) => { App._soalFormState.opsi_pg[${idx}].gambar = url; App.renderSoalModalContent(); })"
-                        placeholder="Ketik teks opsi ${op.kode} atau tekan Ctrl+V untuk tempel gambar..."
+                        placeholder="Ketik teks/rumus ($x_1 = 2$) atau Ctrl+V gambar opsi ${op.kode}..."
                         class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-blue-600" />
                       <label class="cursor-pointer p-2 rounded-xl bg-white border border-slate-200 hover:bg-blue-50 text-slate-600 hover:text-blue-700 shrink-0" title="Unggah Gambar Opsi ${op.kode}">
                         <i data-lucide="image-plus" class="w-4 h-4"></i>
                         <input type="file" accept="image/*" class="hidden" onchange="App.uploadOptionImage(event, ${idx})" />
                       </label>
                     </div>
+                    <div id="math-live-preview-opt-${idx}" class="text-xs text-slate-700 pl-2 ${op.teks && op.teks.includes('$') ? '' : 'hidden'}">${Utils.escapeHtml(op.teks)}</div>
                     ${op.gambar ? `
                       <div class="relative inline-block mt-1">
                         <img src="${op.gambar}" class="max-h-28 rounded-xl border border-slate-300 object-contain bg-white p-1" />
@@ -1501,7 +1648,7 @@
               ${st.opsi_bs.map((item, idx) => `
                 <div class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50">
                   <span class="text-xs font-bold text-slate-500 w-6">${idx + 1}.</span>
-                  <input type="text" value="${Utils.escapeHtml(item.pernyataan)}" oninput="App._soalFormState.opsi_bs[${idx}].pernyataan = this.value" placeholder="Tulis pernyataan..." class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm" />
+                  <input id="soal-bs-input-${idx}" type="text" value="${Utils.escapeHtml(item.pernyataan)}" onfocus="App.state.activeMathTargetId = 'soal-bs-input-${idx}'" oninput="App._soalFormState.opsi_bs[${idx}].pernyataan = this.value" placeholder="Tulis pernyataan (mendukung $...$)..." class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm" />
                   <select onchange="App._soalFormState.opsi_bs[${idx}].kunci = this.value" class="px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold">
                     <option value="Benar" ${item.kunci === 'Benar' ? 'selected' : ''}>Benar</option>
                     <option value="Salah" ${item.kunci === 'Salah' ? 'selected' : ''}>Salah</option>
@@ -1541,7 +1688,7 @@
               <label class="block text-xs font-bold text-slate-700 mb-1">
                 ${st.tipe_soal === 'isian_singkat' ? 'Kunci Jawaban Singkat (Pencocokan Otomatis Tidak Peka Huruf Kapital)' : 'Pedoman Penskoran / Kunci Jawaban Uraian'}
               </label>
-              <textarea rows="3" oninput="App._soalFormState.kunci_teks = this.value" placeholder="${st.tipe_soal === 'isian_singkat' ? 'Contoh: SELECT' : 'Tuliskan poin-poin jawaban yang diharapkan untuk acuan koreksi guru...'}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-blue-600">${Utils.escapeHtml(st.kunci_teks)}</textarea>
+              <textarea rows="3" oninput="App._soalFormState.kunci_teks = this.value" placeholder="${st.tipe_soal === 'isian_singkat' ? 'Contoh: 5 atau x = 2' : 'Tuliskan poin-poin jawaban yang diharapkan untuk acuan koreksi guru...'}" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-blue-600">${Utils.escapeHtml(st.kunci_teks)}</textarea>
             </div>
           `;
         }
@@ -1551,7 +1698,7 @@
             <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
               <div>
                 <h3 class="text-lg font-extrabold text-slate-900">${st.editId ? 'Edit Butir Soal' : 'Tambah Butir Soal Baru'}</h3>
-                <p class="text-xs text-slate-500">Mendukung 6 tipe soal & Copy-Paste gambar langsung (Ctrl+V)</p>
+                <p class="text-xs text-slate-500">Mendukung 6 tipe soal, Persamaan Kuadrat (KaTeX), & Copy-Paste Gambar (Ctrl+V)</p>
               </div>
               <button onclick="App.closeModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
@@ -1579,8 +1726,25 @@
                 </div>
               </div>
 
-              <!-- Kotak Pertanyaan + Direct Paste Gambar (Ctrl+V) -->
-              <div class="p-3.5 rounded-2xl border border-blue-200 bg-blue-50/30 space-y-2">
+              <!-- Math Quick-Insert Toolbar untuk Persamaan Kuadrat & Simbol Matematika -->
+              <div class="p-3 rounded-2xl bg-slate-900 text-white space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold text-blue-300 flex items-center gap-1.5">
+                    <i data-lucide="sigma" class="w-3.5 h-3.5"></i> Sisipkan Cepat Persamaan Kuadrat & Simbol Matematika
+                  </span>
+                  <span class="text-[10px] text-slate-400">Gunakan $...$ atau $$...$$</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  ${mathSnippets.map(item => `
+                    <button type="button" onclick="App.insertMathSnippet(${JSON.stringify(item.code)})" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-blue-600 text-xs font-semibold text-slate-100 border border-slate-700 transition">
+                      ${Utils.escapeHtml(item.label)}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Kotak Pertanyaan + Direct Paste Gambar (Ctrl+V) + Live Preview KaTeX -->
+              <div class="p-3.5 rounded-2xl border border-blue-200 bg-blue-50/30 space-y-2.5">
                 <div class="flex items-center justify-between">
                   <label class="text-xs font-bold text-slate-800">Teks Pertanyaan / Stimulus Soal</label>
                   <label class="cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-semibold text-blue-700 hover:bg-blue-50">
@@ -1588,11 +1752,21 @@
                     <input type="file" accept="image/*" class="hidden" onchange="App.uploadQuestionImage(event)" />
                   </label>
                 </div>
-                <textarea rows="3" required
-                  oninput="App._soalFormState.pertanyaan = this.value"
+                <textarea id="soal-pertanyaan-input" rows="3" required
+                  onfocus="App.state.activeMathTargetId = 'soal-pertanyaan-input'"
+                  oninput="App._soalFormState.pertanyaan = this.value; App.updateMathLivePreview();"
                   onpaste="Utils.handlePasteImage(event, (url) => { App._soalFormState.gambar_url = url; App.renderSoalModalContent(); })"
-                  placeholder="Ketik pertanyaan di sini... (Anda juga dapat menekan Ctrl+V langsung di kotak ini untuk menempel gambar soal dari screenshot/clipboard)"
+                  placeholder="Contoh: Tentukan akar-akar dari $$x^2 - 5x + 6 = 0$$ ... (Bisa Ctrl+V gambar juga)"
                   class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:border-blue-600">${Utils.escapeHtml(st.pertanyaan)}</textarea>
+
+                <!-- Live Preview KaTeX Real-time -->
+                <div class="p-3 rounded-xl bg-white border border-slate-200/90">
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-blue-600 block mb-1">Live Preview Rumus & Teks Soal:</span>
+                  <div id="math-live-preview-question" class="text-sm text-slate-800 leading-relaxed">
+                    ${st.pertanyaan ? Utils.escapeHtml(st.pertanyaan).replace(/\n/g, "<br/>") : '<span class="text-slate-400 italic">Pratinjau persamaan matematika akan tampil secara langsung di sini...</span>'}
+                  </div>
+                </div>
+
                 ${st.gambar_url ? `
                   <div class="relative inline-block mt-2">
                     <img src="${st.gambar_url}" class="max-h-44 rounded-xl border border-slate-300 bg-white p-1 object-contain" />
@@ -1600,7 +1774,7 @@
                       <i data-lucide="x" class="w-4 h-4"></i>
                     </button>
                   </div>
-                ` : `<p class="text-[11px] text-slate-500 flex items-center gap-1"><i data-lucide="clipboard-paste" class="w-3.5 h-3.5 text-blue-600"></i> Tips: Tekan <b>Ctrl+V</b> di dalam kotak pertanyaan atau opsi jawaban untuk menempel gambar otomatis.</p>`}
+                ` : `<p class="text-[11px] text-slate-500 flex items-center gap-1"><i data-lucide="clipboard-paste" class="w-3.5 h-3.5 text-blue-600"></i> Tips: Tekan <b>Ctrl+V</b> di kotak pertanyaan atau opsi jawaban untuk menempel gambar otomatis.</p>`}
               </div>
 
               ${dynamicFieldsHtml}
@@ -1741,7 +1915,7 @@
         }
       },
 
-      // --- MODAL UPLOAD / IMPOR SOAL MASSAL (TEKS / CSV / JSON / GAMBAR) ---
+      // --- MODAL UPLOAD / IMPOR SOAL MASSAL ---
       openBulkSoalModal() {
         if (!this.state.selectedAsesmenId) {
           Utils.toast("Pilih paket asesmen terlebih dahulu.", "warning");
@@ -1752,7 +1926,7 @@
             <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
               <div>
                 <h3 class="text-lg font-extrabold text-slate-900">Upload / Impor Soal Massal</h3>
-                <p class="text-xs text-slate-500">Unggah file .txt / .csv / .json atau tempel teks soal terstruktur sekaligus</p>
+                <p class="text-xs text-slate-500">Unggah file .txt / .csv / .json atau tempel teks soal (mendukung notasi LaTeX $...$)</p>
               </div>
               <button onclick="App.closeModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
@@ -1761,16 +1935,12 @@
               <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1">
                 <p class="font-bold text-slate-800">Format Teks Cepat (Pisahkan tiap soal dengan baris kosong):</p>
                 <pre class="bg-white p-2.5 rounded-xl border border-slate-200 overflow-x-auto text-[11px] font-mono text-slate-700">TIPE: PG | BOBOT: 10
-TANYA: Apa ibu kota negara Indonesia?
-A: Bandung
-B: Jakarta
-C: Surabaya
-D: Medan
-KUNCI: B
-
-TIPE: ISIAN_SINGKAT | BOBOT: 10
-TANYA: Singkatan dari Central Processing Unit adalah...
-KUNCI: CPU</pre>
+TANYA: Akar-akar persamaan kuadrat $$x^2 - 9 = 0$$ adalah...
+A: $x = 3$ atau $x = -3$
+B: $x = 9$ atau $x = -9$
+C: $x = 3$ saja
+D: $x = 0$
+KUNCI: A</pre>
               </div>
 
               <div class="flex items-center gap-3">
@@ -2013,7 +2183,6 @@ KUNCI: CPU</pre>
               <button onclick="App.closeModal()" class="p-2 rounded-xl text-slate-400 hover:bg-slate-100"><i data-lucide="x" class="w-5 h-5"></i></button>
             </div>
 
-            <!-- Ringkasan Skor & Pelanggaran -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
               <div class="p-3 rounded-2xl bg-blue-50 border border-blue-100">
                 <p class="text-[11px] font-semibold text-blue-700">Skor Objektif</p>
@@ -2033,7 +2202,6 @@ KUNCI: CPU</pre>
               </div>
             </div>
 
-            <!-- Log Pelanggaran Anti-Curang -->
             ${(h.log_pelanggaran && h.log_pelanggaran.length > 0) ? `
               <div class="mb-5 p-4 rounded-2xl bg-red-50/70 border border-red-200">
                 <h4 class="text-xs font-extrabold text-red-800 uppercase tracking-wider mb-2 flex items-center gap-1.5">
@@ -2050,7 +2218,6 @@ KUNCI: CPU</pre>
               </div>
             ` : ''}
 
-            <!-- Koreksi Skor Uraian (Jika ada soal uraian) -->
             ${hasUraian ? `
               <div class="mb-5 p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                 <div>
@@ -2066,7 +2233,6 @@ KUNCI: CPU</pre>
               </div>
             ` : ''}
 
-            <!-- Rincian Jawaban Siswa -->
             <div class="space-y-3">
               <h4 class="text-xs font-extrabold text-slate-700 uppercase tracking-wider">Lembar Jawaban Peserta</h4>
               ${soalList.map(s => {
@@ -2185,23 +2351,22 @@ KUNCI: CPU</pre>
         const root = document.getElementById("edushield-app-root");
         if (!root) return;
 
-        // 1. Jika sedang ujian aktif -> Render Strict Fullscreen Exam Room (Tanpa Sidebar/Bottom Nav)
         if (this.state.exam.active) {
           root.innerHTML = this.renderExamRoom();
           if (window.lucide) lucide.createIcons({ root });
+          Utils.renderMath(root);
           return;
         }
 
-        // 2. Jika belum login -> Render Halaman Login Hybrid Glassmorphism
         if (!this.state.role) {
           root.innerHTML = this.renderLoginPage();
           if (window.lucide) lucide.createIcons({ root });
           return;
         }
 
-        // 3. Jika sudah login -> Render Shell Utama (Fixed Left Sidebar Desktop + Floating Bottom Nav Mobile)
         root.innerHTML = this.renderMainShell();
         if (window.lucide) lucide.createIcons({ root });
+        Utils.renderMath(root);
       },
 
       renderPreviewBanner() {
@@ -2225,12 +2390,10 @@ KUNCI: CPU</pre>
         return `
           ${this.renderPreviewBanner()}
           <div class="flex-1 overflow-y-auto flex items-center justify-center p-4 bg-gradient-to-br from-[#F4F7FE] via-blue-50/70 to-indigo-100/60 relative">
-            <!-- Dekorasi Latar -->
             <div class="absolute top-10 left-10 w-72 h-72 bg-blue-400/15 rounded-full blur-3xl pointer-events-none"></div>
             <div class="absolute bottom-10 right-10 w-80 h-80 bg-indigo-500/15 rounded-full blur-3xl pointer-events-none"></div>
 
             <div class="max-w-md w-full glass-card rounded-3xl p-7 sm:p-8 shadow-xl relative z-10">
-              <!-- Logo Brand -->
               <div class="flex items-center justify-center gap-3 mb-6">
                 <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0B57D0] to-indigo-600 text-white flex items-center justify-center shadow-lg shadow-blue-600/25">
                   <i data-lucide="shield-check" class="w-7 h-7"></i>
@@ -2241,7 +2404,6 @@ KUNCI: CPU</pre>
                 </div>
               </div>
 
-              <!-- Switcher Tab Hybrid Login -->
               <div class="grid grid-cols-2 gap-1.5 p-1.5 rounded-2xl bg-slate-100 border border-slate-200/80 mb-6">
                 <button type="button" onclick="App.switchLoginTab('siswa')" class="py-2.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 ${isSiswa ? 'bg-white text-[#0B57D0] shadow-sm' : 'text-slate-600 hover:text-slate-900'}">
                   <i data-lucide="graduation-cap" class="w-4 h-4"></i> Peserta / Siswa
@@ -2370,7 +2532,6 @@ KUNCI: CPU</pre>
 
             <!-- Content Area -->
             <div class="flex-1 flex flex-col overflow-hidden">
-              <!-- Top Header Bar -->
               <header class="h-16 bg-white/90 backdrop-blur-md border-b border-slate-200 px-4 sm:px-7 flex items-center justify-between shrink-0">
                 <div class="flex items-center gap-3">
                   <div class="lg:hidden w-9 h-9 rounded-xl bg-[#0B57D0] text-white flex items-center justify-center">
@@ -2403,7 +2564,6 @@ KUNCI: CPU</pre>
                 </div>
               </header>
 
-              <!-- Scrollable Main Workspace -->
               <main class="flex-1 overflow-y-auto p-4 sm:p-7 pb-24 lg:pb-8">
                 <div class="max-w-7xl mx-auto">
                   ${isAdmin ? this.renderAdminViews() : this.renderStudentViews()}
@@ -2460,11 +2620,11 @@ KUNCI: CPU</pre>
                 </span>
                 <h1 class="text-2xl sm:text-3xl font-extrabold mb-2">Selamat Datang, ${Utils.escapeHtml(this.state.user?.nama || 'Guru')}!</h1>
                 <p class="text-blue-100 text-sm mb-5 leading-relaxed">
-                  Kelola paket soal 6 tipe (termasuk tempel gambar langsung via Ctrl+V), pantau keamanan layar penuh peserta secara real-time, dan analisis hasil evaluasi.
+                  Kelola paket soal 6 tipe dengan dukungan rumus persamaan kuadrat (KaTeX), penempelan gambar via Ctrl+V, jadwal otomatis, dan pengawasan layar penuh.
                 </p>
                 <div class="flex flex-wrap gap-3">
                   <button onclick="App.setMenu('bank_soal'); App.openAsesmenModal();" class="px-5 py-2.5 rounded-xl bg-white text-[#0B57D0] font-extrabold text-xs sm:text-sm hover:bg-blue-50 transition shadow-sm flex items-center gap-2">
-                    <i data-lucide="plus-circle" class="w-4 h-4"></i> Buat Paket Asesmen
+                    <i data-lucide="plus-circle" class="w-4 h-4"></i> Buat Paket & Jadwal Ujian
                   </button>
                   <button onclick="App.setMenu('hasil_analisis')" class="px-5 py-2.5 rounded-xl bg-blue-800/60 hover:bg-blue-800 text-white border border-white/20 font-bold text-xs sm:text-sm transition flex items-center gap-2">
                     <i data-lucide="bar-chart-2" class="w-4 h-4"></i> Lihat Analisis Nilai
@@ -2476,7 +2636,7 @@ KUNCI: CPU</pre>
               </div>
             </div>
 
-            <!-- 4 Quick Action Cards (Sesuai Referensi UI) -->
+            <!-- 4 Quick Action Cards -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <div onclick="App.setMenu('bank_soal')" class="cursor-pointer glass-card rounded-2xl p-5 hover:-translate-y-0.5 transition shadow-sm flex flex-col justify-between">
                 <div class="flex items-start justify-between mb-4">
@@ -2487,7 +2647,7 @@ KUNCI: CPU</pre>
                 </div>
                 <div>
                   <h3 class="font-extrabold text-slate-900 text-base">Bank & Input Soal</h3>
-                  <p class="text-xs text-slate-500 mt-0.5 mb-3">6 Tipe Soal + Paste Gambar Ctrl+V</p>
+                  <p class="text-xs text-slate-500 mt-0.5 mb-3">Rumus Kuadrat (KaTeX) + Ctrl+V</p>
                   <span class="w-full py-2 rounded-xl bg-[#0B57D0] text-white text-xs font-bold flex items-center justify-center gap-1">Kelola Soal <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
                 </div>
               </div>
@@ -2578,10 +2738,10 @@ KUNCI: CPU</pre>
               </div>
             </div>
 
-            <!-- Paket Asesmen Aktif -->
+            <!-- Paket Asesmen & Jadwal -->
             <div class="glass-card rounded-2xl p-5">
               <div class="flex items-center justify-between mb-4">
-                <h3 class="text-base font-extrabold text-slate-900">Daftar Paket Asesmen</h3>
+                <h3 class="text-base font-extrabold text-slate-900">Daftar Paket & Jadwal Asesmen</h3>
                 <button onclick="App.openAsesmenModal()" class="text-xs font-bold text-[#0B57D0] hover:underline flex items-center gap-1">
                   <i data-lucide="plus" class="w-3.5 h-3.5"></i> Paket Baru
                 </button>
@@ -2596,19 +2756,26 @@ KUNCI: CPU</pre>
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                   ${this.state.asesmen.map(a => {
                     const jmlSoal = this.state.bank_soal.filter(s => s.asesmen_id === a.id).length;
+                    const sched = Utils.getExamScheduleStatus(a);
                     return `
-                      <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 flex items-center justify-between gap-3">
-                        <div>
-                          <div class="flex items-center gap-2 mb-1">
-                            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${a.status === 'aktif' ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-200 text-slate-700'}">${a.status}</span>
-                            <span class="text-xs font-semibold text-slate-500">${Utils.escapeHtml(a.kelas)} • ${a.durasi_menit} Menit</span>
+                      <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50/50 flex flex-col justify-between gap-3">
+                        <div class="flex items-start justify-between gap-3">
+                          <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${sched.badgeClass}">${sched.label}</span>
+                              <span class="text-xs font-semibold text-slate-500">${Utils.escapeHtml(a.kelas)} • ${a.durasi_menit} Menit</span>
+                            </div>
+                            <h4 class="font-extrabold text-slate-900 text-sm">${Utils.escapeHtml(a.judul)}</h4>
+                            <p class="text-xs text-slate-500 mt-0.5">${Utils.escapeHtml(a.mapel)} • <b>${jmlSoal} Butir Soal</b></p>
                           </div>
-                          <h4 class="font-extrabold text-slate-900 text-sm">${Utils.escapeHtml(a.judul)}</h4>
-                          <p class="text-xs text-slate-500 mt-0.5">${Utils.escapeHtml(a.mapel)} • <b>${jmlSoal} Butir Soal</b> • Maks ${a.maks_pelanggaran}x Pelanggaran</p>
+                          <div class="flex items-center gap-1.5 shrink-0">
+                            <button onclick="App.state.selectedAsesmenId='${a.id}'; App.setMenu('bank_soal');" class="px-3 py-2 rounded-xl bg-[#0B57D0] text-white text-xs font-bold hover:bg-blue-800">Soal</button>
+                            <button onclick="App.openAsesmenModal('${a.id}')" class="p-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-100" title="Edit Paket & Jadwal"><i data-lucide="calendar-clock" class="w-3.5 h-3.5"></i></button>
+                          </div>
                         </div>
-                        <div class="flex items-center gap-1.5 shrink-0">
-                          <button onclick="App.state.selectedAsesmenId='${a.id}'; App.setMenu('bank_soal');" class="px-3 py-2 rounded-xl bg-[#0B57D0] text-white text-xs font-bold hover:bg-blue-800">Soal</button>
-                          <button onclick="App.openAsesmenModal('${a.id}')" class="p-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-100"><i data-lucide="pencil" class="w-3.5 h-3.5"></i></button>
+                        <div class="pt-2 border-t border-slate-200/70 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-slate-600">
+                          <span class="flex items-center gap-1"><i data-lucide="play" class="w-3 h-3 text-emerald-600"></i> Mulai: <b>${Utils.formatScheduleDate(a.waktu_mulai)}</b></span>
+                          <span class="flex items-center gap-1"><i data-lucide="flag" class="w-3 h-3 text-rose-600"></i> Selesai: <b>${Utils.formatScheduleDate(a.waktu_selesai)}</b></span>
                         </div>
                       </div>
                     `;
@@ -2631,7 +2798,7 @@ KUNCI: CPU</pre>
 
         return `
           <div class="space-y-5">
-            <!-- Header Kontrol Paket Asesmen -->
+            <!-- Header Kontrol Paket Asesmen & Info Jadwal -->
             <div class="glass-card rounded-2xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div class="flex-1">
                 <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Pilih Paket Asesmen Aktif</label>
@@ -2646,10 +2813,18 @@ KUNCI: CPU</pre>
                     <i data-lucide="folder-plus" class="w-4 h-4"></i> Paket Baru
                   </button>
                   ${selectedAsm ? `
-                    <button onclick="App.openAsesmenModal('${selectedAsm.id}')" class="p-2.5 rounded-xl border border-slate-200 text-slate-600 hover:bg-slate-50" title="Edit Paket"><i data-lucide="settings" class="w-4 h-4"></i></button>
+                    <button onclick="App.openAsesmenModal('${selectedAsm.id}')" class="px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-bold flex items-center gap-1.5" title="Atur Jadwal & Paket">
+                      <i data-lucide="calendar-clock" class="w-4 h-4 text-[#0B57D0]"></i> Jadwal
+                    </button>
                     <button onclick="App.deleteAsesmen('${selectedAsm.id}')" class="p-2.5 rounded-xl border border-red-200 text-red-600 hover:bg-red-50" title="Hapus Paket"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                   ` : ''}
                 </div>
+                ${selectedAsm ? `
+                  <p class="text-[11px] text-slate-500 mt-2 flex flex-wrap items-center gap-3">
+                    <span>Jadwal: <b>${Utils.formatScheduleDate(selectedAsm.waktu_mulai)}</b> s.d. <b>${Utils.formatScheduleDate(selectedAsm.waktu_selesai)}</b></span>
+                    <span>• Durasi: <b>${selectedAsm.durasi_menit} Menit</b></span>
+                  </p>
+                ` : ''}
               </div>
 
               ${selectedAsm ? `
@@ -2678,7 +2853,7 @@ KUNCI: CPU</pre>
                 </div>
                 <h4 class="text-base font-extrabold text-slate-900">Belum Ada Butir Soal di Paket Ini</h4>
                 <p class="text-xs text-slate-500 max-w-md mx-auto mt-1 mb-4">
-                  Klik <b>Input Soal Baru</b> untuk membuat soal Pilihan Ganda, PG Kompleks, Benar/Salah, Menjodohkan, Isian Singkat, atau Uraian (mendukung paste gambar Ctrl+V).
+                  Klik <b>Input Soal Baru</b> untuk membuat soal Pilihan Ganda, PG Kompleks, Benar/Salah, Menjodohkan, Isian Singkat, atau Uraian (mendukung persamaan kuadrat KaTeX & paste gambar Ctrl+V).
                 </p>
                 <button onclick="App.openSoalModal()" class="px-5 py-2.5 rounded-xl bg-[#0B57D0] text-white text-xs font-bold">+ Tambah Soal Pertama</button>
               </div>
@@ -2700,7 +2875,7 @@ KUNCI: CPU</pre>
                         </div>
                       </div>
 
-                      <p class="text-sm font-medium text-slate-800 leading-relaxed">${Utils.escapeHtml(s.pertanyaan)}</p>
+                      <div class="text-sm font-medium text-slate-800 leading-relaxed whitespace-pre-line">${Utils.escapeHtml(s.pertanyaan)}</div>
                       ${s.gambar_url ? `<img src="${s.gambar_url}" class="max-h-48 rounded-xl border border-slate-200 object-contain bg-white p-1" />` : ''}
 
                       <!-- Pratinjau Opsi / Kunci -->
@@ -2714,7 +2889,7 @@ KUNCI: CPU</pre>
                               <div class="p-2.5 rounded-xl border text-xs flex items-start gap-2 ${isKunci ? 'bg-emerald-50 border-emerald-300 text-emerald-900 font-semibold' : 'bg-slate-50 border-slate-200 text-slate-700'}">
                                 <span class="w-6 h-6 rounded-lg ${isKunci ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-300 text-slate-700'} font-bold flex items-center justify-center shrink-0">${op.kode}</span>
                                 <div class="flex-1 space-y-1">
-                                  ${op.teks ? `<p>${Utils.escapeHtml(op.teks)}</p>` : ''}
+                                  ${op.teks ? `<div>${Utils.escapeHtml(op.teks)}</div>` : ''}
                                   ${op.gambar ? `<img src="${op.gambar}" class="max-h-24 rounded-lg border border-slate-200 bg-white p-0.5 object-contain" />` : ''}
                                 </div>
                               </div>
@@ -2801,7 +2976,6 @@ KUNCI: CPU</pre>
           ? this.state.hasil_asesmen
           : this.state.hasil_asesmen.filter(h => h.asesmen_id === filterId);
 
-        // Analisis Butir Soal jika paket spesifik dipilih
         const targetAsmId = filterId !== 'all' ? filterId : (this.state.asesmen[0]?.id || null);
         const targetSoalList = targetAsmId
           ? this.state.bank_soal.filter(s => s.asesmen_id === targetAsmId).sort((a, b) => a.nomor_urut - b.nomor_urut)
@@ -2812,7 +2986,6 @@ KUNCI: CPU</pre>
 
         return `
           <div class="space-y-6">
-            <!-- Filter & Aksi Download / Ulang Asesmen -->
             <div class="glass-card rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div class="flex flex-wrap items-center gap-3">
                 <div>
@@ -2838,7 +3011,6 @@ KUNCI: CPU</pre>
               </div>
             </div>
 
-            <!-- Tabel Rekap Nilai & Pelanggaran -->
             <div class="glass-card rounded-2xl overflow-hidden">
               <div class="p-4 border-b border-slate-100 flex items-center justify-between">
                 <h3 class="text-base font-extrabold text-slate-900">Rekap Nilai & Log Integritas Peserta</h3>
@@ -2900,7 +3072,6 @@ KUNCI: CPU</pre>
               `}
             </div>
 
-            <!-- Analisis Butir Soal -->
             ${targetSoalList.length > 0 ? `
               <div class="glass-card rounded-2xl p-5">
                 <div class="mb-4">
@@ -2922,7 +3093,7 @@ KUNCI: CPU</pre>
                     const kategori = pct >= 70 ? { label: 'Mudah', color: 'bg-emerald-500' } : pct >= 40 ? { label: 'Sedang', color: 'bg-amber-500' } : { label: 'Sukar', color: 'bg-red-500' };
                     return `
                       <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/50">
-                        <div class="flex items-center justify-between text-xs mb-1.5">
+                        <div class="flex items-center justify-between text-xs mb-1.5 gap-2">
                           <span class="font-bold text-slate-800 truncate max-w-xl">Soal #${s.nomor_urut}: ${Utils.escapeHtml(s.pertanyaan)}</span>
                           <div class="flex items-center gap-2 shrink-0">
                             <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200 font-bold text-[11px]">${kategori.label}</span>
@@ -2944,7 +3115,7 @@ KUNCI: CPU</pre>
 
       /**
        * ========================================================================
-       * VIEWS PORTAL SISWA (BERANDA & RIWAYAT HASIL)
+       * VIEWS PORTAL SISWA (BERANDA DENGAN KUNCI JADWAL & RIWAYAT HASIL)
        * ========================================================================
        */
       renderStudentViews() {
@@ -2955,19 +3126,18 @@ KUNCI: CPU</pre>
       },
 
       renderStudentHome() {
-        const aktifList = this.state.asesmen.filter(a => a.status === 'aktif');
+        const visibleAsesmen = this.state.asesmen.filter(a => a.status !== 'draft');
         const myHasil = this.state.hasil_asesmen.filter(h => h.peserta_id === this.state.user?.id);
 
         return `
           <div class="space-y-6">
-            <!-- Hero Banner Siswa -->
             <div class="rounded-3xl bg-gradient-to-r from-[#0B57D0] via-blue-700 to-indigo-600 p-6 sm:p-8 text-white shadow-lg">
               <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-xs font-bold mb-3">
                 <i data-lucide="shield" class="w-3.5 h-3.5"></i> Mode Ujian Terproteksi Layar Penuh
               </span>
               <h1 class="text-2xl sm:text-3xl font-extrabold mb-2">Halo, ${Utils.escapeHtml(this.state.user?.nama_lengkap || 'Peserta')}!</h1>
               <p class="text-blue-100 text-sm max-w-2xl leading-relaxed mb-4">
-                Pastikan koneksi internet stabil sebelum menekan tombol <b>Mulai Ujian</b>. Selama ujian berlangsung, layar akan dikunci dalam mode layar penuh (Fullscreen) hingga jawaban dikirim.
+                Perhatikan jadwal mulai dan batas akhir setiap ujian. Selama asesmen berlangsung, layar akan dikunci dalam mode layar penuh (Fullscreen) hingga jawaban dikirim.
               </p>
               <div class="flex flex-wrap gap-3 text-xs font-bold">
                 <span class="px-3.5 py-2 rounded-xl bg-white/15">NISN: ${Utils.escapeHtml(this.state.user?.username || '-')}</span>
@@ -2976,43 +3146,66 @@ KUNCI: CPU</pre>
               </div>
             </div>
 
-            <!-- Daftar Ujian Aktif (Live Test) -->
             <div>
               <h3 class="text-base font-extrabold text-slate-900 mb-3 flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span> Daftar Asesmen Tersedia
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span> Jadwal & Daftar Asesmen
               </h3>
-              ${aktifList.length === 0 ? `
+              ${visibleAsesmen.length === 0 ? `
                 <div class="glass-card rounded-2xl p-10 text-center">
-                  <p class="text-sm font-bold text-slate-700">Tidak ada jadwal asesmen aktif saat ini.</p>
+                  <p class="text-sm font-bold text-slate-700">Tidak ada jadwal asesmen saat ini.</p>
                 </div>
               ` : `
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  ${aktifList.map(asm => {
+                  ${visibleAsesmen.map(asm => {
                     const sudah = myHasil.find(h => h.asesmen_id === asm.id && h.status_pengerjaan === 'selesai');
                     const soalCount = this.state.bank_soal.filter(s => s.asesmen_id === asm.id).length;
+                    const sched = Utils.getExamScheduleStatus(asm);
+
+                    let actionFooterHtml = '';
+                    if (sudah) {
+                      actionFooterHtml = `
+                        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between">
+                          <span class="text-xs font-bold text-emerald-800">Nilai Anda: <b class="text-base">${sudah.skor_akhir}</b></span>
+                          <button onclick="App.setMenu('student_results')" class="text-xs font-extrabold text-emerald-700 hover:underline">Lihat Riwayat →</button>
+                        </div>
+                      `;
+                    } else if (sched.canStart) {
+                      actionFooterHtml = `
+                        <button onclick="App.startExam('${asm.id}')" class="w-full py-3 px-4 rounded-xl bg-[#0B57D0] hover:bg-blue-800 text-white font-extrabold text-xs sm:text-sm shadow-md shadow-blue-600/20 transition flex items-center justify-center gap-2">
+                          <i data-lucide="maximize-2" class="w-4 h-4"></i> Mulai Ujian (Layar Penuh)
+                        </button>
+                      `;
+                    } else if (sched.code === 'belum_mulai') {
+                      actionFooterHtml = `
+                        <div class="w-full py-3 px-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 font-bold text-xs flex items-center justify-center gap-2">
+                          <i data-lucide="clock" class="w-4 h-4"></i> Dibuka pada ${Utils.formatScheduleDate(asm.waktu_mulai)}
+                        </div>
+                      `;
+                    } else {
+                      actionFooterHtml = `
+                        <div class="w-full py-3 px-4 rounded-xl bg-slate-100 border border-slate-200 text-slate-500 font-bold text-xs flex items-center justify-center gap-2">
+                          <i data-lucide="lock" class="w-4 h-4"></i> Sesi Ujian Telah Berakhir
+                        </div>
+                      `;
+                    }
+
                     return `
                       <div class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4 border border-slate-200 hover:border-blue-300 transition">
                         <div>
                           <div class="flex items-center justify-between gap-2 mb-2">
-                            <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${sudah ? 'bg-emerald-100 text-emerald-700' : 'bg-blue-100 text-blue-700'}">
-                              ${sudah ? 'Sudah Dikerjakan' : 'Live Test • Siap Dikerjakan'}
+                            <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${sudah ? 'bg-emerald-100 text-emerald-700' : sched.badgeClass}">
+                              ${sudah ? 'Sudah Dikerjakan' : sched.label}
                             </span>
                             <span class="text-xs font-bold text-slate-500">${asm.durasi_menit} Menit</span>
                           </div>
                           <h4 class="text-base font-extrabold text-slate-900">${Utils.escapeHtml(asm.judul)}</h4>
                           <p class="text-xs text-slate-500 mt-1">${Utils.escapeHtml(asm.mapel)} • ${soalCount} Butir Soal • Batas Pelanggaran: ${asm.maks_pelanggaran}x</p>
-                        </div>
-
-                        ${sudah ? `
-                          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-between">
-                            <span class="text-xs font-bold text-emerald-800">Nilai Anda: <b class="text-base">${sudah.skor_akhir}</b></span>
-                            <button onclick="App.setMenu('student_results')" class="text-xs font-extrabold text-emerald-700 hover:underline">Lihat Riwayat →</button>
+                          <div class="mt-3 pt-2.5 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[11px] text-slate-600">
+                            <span class="flex items-center gap-1.5"><i data-lucide="calendar" class="w-3.5 h-3.5 text-blue-600"></i> Mulai: <b>${Utils.formatScheduleDate(asm.waktu_mulai)}</b></span>
+                            <span class="flex items-center gap-1.5"><i data-lucide="calendar-off" class="w-3.5 h-3.5 text-rose-600"></i> Batas: <b>${Utils.formatScheduleDate(asm.waktu_selesai)}</b></span>
                           </div>
-                        ` : `
-                          <button onclick="App.startExam('${asm.id}')" class="w-full py-3 px-4 rounded-xl bg-[#0B57D0] hover:bg-blue-800 text-white font-extrabold text-xs sm:text-sm shadow-md shadow-blue-600/20 transition flex items-center justify-center gap-2">
-                            <i data-lucide="maximize-2" class="w-4 h-4"></i> Mulai Ujian (Layar Penuh)
-                          </button>
-                        `}
+                        </div>
+                        ${actionFooterHtml}
                       </div>
                     `;
                   }).join('')}
@@ -3068,7 +3261,7 @@ KUNCI: CPU</pre>
 
       /**
        * ========================================================================
-       * RUANG UJIAN ANTI-CURANG (STRICT FULLSCREEN EXAM INTERFACE)
+       * RUANG UJIAN ANTI-CURANG (STRICT FULLSCREEN EXAM INTERFACE + KATEX MATH)
        * ========================================================================
        */
       renderExamRoom() {
@@ -3090,7 +3283,7 @@ KUNCI: CPU</pre>
                   <button type="button" onclick="App.setAnswer('${soal.id}', '${op.kode}'); App.render();" class="w-full text-left p-4 rounded-2xl border-2 transition flex items-start gap-3.5 ${selected ? 'border-[#0B57D0] bg-blue-50/70 shadow-sm' : 'border-slate-200 bg-white hover:border-blue-300'}">
                     <span class="w-8 h-8 rounded-xl font-extrabold text-sm flex items-center justify-center shrink-0 ${selected ? 'bg-[#0B57D0] text-white' : 'bg-slate-100 text-slate-700'}">${op.kode}</span>
                     <div class="flex-1 space-y-2 pt-0.5">
-                      ${op.teks ? `<p class="text-sm font-medium text-slate-800">${Utils.escapeHtml(op.teks)}</p>` : ''}
+                      ${op.teks ? `<div class="text-sm font-medium text-slate-800">${Utils.escapeHtml(op.teks)}</div>` : ''}
                       ${op.gambar ? `<img src="${op.gambar}" class="max-h-44 rounded-xl border border-slate-200 bg-white p-1 object-contain" />` : ''}
                     </div>
                   </button>
@@ -3111,7 +3304,7 @@ KUNCI: CPU</pre>
                       ${checked ? '<i data-lucide="check" class="w-4 h-4"></i>' : ''}
                     </span>
                     <div class="flex-1 space-y-2">
-                      ${op.teks ? `<p class="text-sm font-medium text-slate-800"><b>${op.kode}.</b> ${Utils.escapeHtml(op.teks)}</p>` : `<p class="text-sm font-bold text-slate-800">Opsi ${op.kode}</p>`}
+                      ${op.teks ? `<div class="text-sm font-medium text-slate-800"><b>${op.kode}.</b> ${Utils.escapeHtml(op.teks)}</div>` : `<p class="text-sm font-bold text-slate-800">Opsi ${op.kode}</p>`}
                       ${op.gambar ? `<img src="${op.gambar}" class="max-h-44 rounded-xl border border-slate-200 bg-white p-1 object-contain" />` : ''}
                     </div>
                   </button>
@@ -3125,7 +3318,7 @@ KUNCI: CPU</pre>
             <div class="space-y-3">
               ${(soal.opsi_data || []).map((item, i) => `
                 <div class="p-4 rounded-2xl border border-slate-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <p class="text-sm font-medium text-slate-800 flex-1"><b>${i + 1}.</b> ${Utils.escapeHtml(item.pernyataan)}</p>
+                  <div class="text-sm font-medium text-slate-800 flex-1"><b>${i + 1}.</b> ${Utils.escapeHtml(item.pernyataan)}</div>
                   <div class="flex items-center gap-2 shrink-0">
                     <button type="button" onclick="App.setBenarSalah('${soal.id}', '${item.id}', 'Benar')" class="px-4 py-2 rounded-xl text-xs font-extrabold border transition ${objAns[item.id] === 'Benar' ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-emerald-50'}">Benar</button>
                     <button type="button" onclick="App.setBenarSalah('${soal.id}', '${item.id}', 'Salah')" class="px-4 py-2 rounded-xl text-xs font-extrabold border transition ${objAns[item.id] === 'Salah' ? 'bg-rose-600 text-white border-rose-600' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-rose-50'}">Salah</button>
@@ -3171,7 +3364,6 @@ KUNCI: CPU</pre>
 
         return `
           <div class="flex-1 flex flex-col bg-[#F4F7FE] exam-no-select overflow-hidden">
-            <!-- Top Exam Lock Header (Tanpa Tombol Keluar / Navigasi Luar) -->
             <header class="h-16 bg-slate-900 text-white px-4 sm:px-6 flex items-center justify-between shrink-0 shadow-md">
               <div class="flex items-center gap-3 min-w-0">
                 <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center shrink-0">
@@ -3194,10 +3386,8 @@ KUNCI: CPU</pre>
               </div>
             </header>
 
-            <!-- Main Exam Body -->
             <div class="flex-1 overflow-y-auto p-4 sm:p-6">
               <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- Area Soal (8 Kolom) -->
                 <div class="lg:col-span-8 space-y-5">
                   <div class="glass-card rounded-3xl p-5 sm:p-7 shadow-sm space-y-5">
                     <div class="flex items-center justify-between pb-3 border-b border-slate-100">
@@ -3208,9 +3398,8 @@ KUNCI: CPU</pre>
                       <span class="text-xs font-bold text-slate-400">Bobot ${soal.bobot_skor} Poin</span>
                     </div>
 
-                    <!-- Stimulus & Gambar Soal -->
                     <div class="space-y-4">
-                      <p class="text-base font-semibold text-slate-900 leading-relaxed whitespace-pre-line">${Utils.escapeHtml(soal.pertanyaan)}</p>
+                      <div class="text-base font-semibold text-slate-900 leading-relaxed whitespace-pre-line">${Utils.escapeHtml(soal.pertanyaan)}</div>
                       ${soal.gambar_url ? `
                         <div class="p-2 rounded-2xl border border-slate-200 bg-white inline-block">
                           <img src="${soal.gambar_url}" class="max-h-72 rounded-xl object-contain" />
@@ -3218,13 +3407,11 @@ KUNCI: CPU</pre>
                       ` : ''}
                     </div>
 
-                    <!-- Input Jawaban -->
                     <div class="pt-2">
                       ${answerWidgetHtml}
                     </div>
                   </div>
 
-                  <!-- Tombol Navigasi Soal Bawah -->
                   <div class="flex flex-wrap items-center justify-between gap-3">
                     <button type="button" onclick="App.goToSoal(${currentIndex - 1})" ${currentIndex === 0 ? 'disabled' : ''} class="px-4 py-3 rounded-xl bg-white border border-slate-200 text-slate-700 font-bold text-xs sm:text-sm disabled:opacity-40 hover:bg-slate-50 flex items-center gap-2">
                       <i data-lucide="chevron-left" class="w-4 h-4"></i> Sebelumnya
@@ -3246,7 +3433,6 @@ KUNCI: CPU</pre>
                   </div>
                 </div>
 
-                <!-- Panel Navigasi Nomor Soal (4 Kolom) -->
                 <div class="lg:col-span-4 space-y-4">
                   <div class="glass-card rounded-3xl p-5 shadow-sm">
                     <h3 class="text-sm font-extrabold text-slate-900 mb-3">Navigasi Nomor Soal</h3>
